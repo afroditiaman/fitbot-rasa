@@ -1,0 +1,143 @@
+version: "3.1"
+
+nlu:
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - hello there
+    - good morning
+    - good evening
+    - moin
+    - hey there
+    - let's go
+    - hey dude
+    - goodmorning
+    - goodevening
+    - good afternoon
+
+- intent: goodbye
+  examples: |
+    - cu
+    - good by
+    - cee you later
+    - good night
+    - bye
+    - goodbye
+    - have a nice day
+    - see you around
+    - bye bye
+    - see you later
+
+- intent: affirm
+  examples: |
+    - yes
+    - y
+    - indeed
+    - of course
+    - that sounds good
+    - correct
+
+- intent: deny
+  examples: |
+    - no
+    - n
+    - never
+    - I don't think so
+    - don't like that
+    - no way
+    - not really
+
+
+- intent: bot_challenge
+  examples: |
+    - are you a bot?
+    - are you a human?
+    - am I talking to a bot?
+    - am I talking to a human?
+
+- intent: ask_workout              
+  examples: |
+    - I want a workout plan
+    - Suggest a workout for me
+    - Can you recommend exercises?
+
+- intent: ask_nutrition
+  examples: |
+    - I want nutrition info
+    - nutrition info
+    - tell me nutrition
+    - give me nutrition information
+    - I need nutrition data
+    - nutrition please
+    - Tell me about calories in an [apple](food_item)
+    - How much protein does [chicken](food_item) have?
+    - Nutrition info for [banana](food_item)
+    - What's in a [pizza](food_item)?
+    - Calories in [rice](food_item)
+    - nutrition for [chocolate](food_item)
+    - give me nutrition for [egg](food_item)
+    - tell me about [milk](food_item)
+    - what about [bread](food_item)
+    - nutrition of [salmon](food_item)
+    - [orange](food_item) nutrition
+    - how many calories in [pasta](food_item)
+    - info about [yogurt](food_item)
+    - [broccoli](food_item) nutrition facts
+    - nutritional value of [carrot](food_item)
+
+- intent: inform_fitness_goal
+  examples: |
+    - [weight loss](fitness_goal)
+    - [lose weight](fitness_goal)
+    - [fat loss](fitness_goal)
+    - [muscle gain](fitness_goal)
+    - [build muscle](fitness_goal)
+    - [gain muscle](fitness_goal)
+    - [cardio](fitness_goal)
+    - [endurance](fitness_goal)
+    - I want [weight loss](fitness_goal)
+    - my goal is [muscle gain](fitness_goal)
+    - [cardio](fitness_goal) training
+
+# Lookup table για καλύτερη αναγνώριση όλων των τροφίμων
+- lookup: food_item
+  examples: |
+    apple
+    banana
+    chicken
+    chocolate
+    rice
+    egg
+    milk
+    pizza
+    bread
+    salmon
+    orange
+    pasta
+    yogurt
+    broccoli
+    carrot
+    beef
+    pork
+    fish
+    tuna
+    potato
+    tomato
+
+- intent: check_weather
+  examples: |
+    - Check weather for [running](activity)
+    - Is it good for [cycling](activity) today?
+    - Will it rain if I go [jogging](activity)?
+
+- lookup: activity
+  examples: |
+    running
+    jogging
+    cycling
+    walking
+    hiking
+    biking
+    

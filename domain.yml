@@ -1,0 +1,76 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - bot_challenge
+  - ask_workout 
+  - inform_fitness_goal
+  - ask_nutrition      
+  - check_weather
+
+entities:
+  - fitness_goal
+  - food_item          
+  - activity
+
+slots:
+  fitness_goal:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: fitness_goal
+  food_item:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: food_item
+  activity:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: activity
+
+
+responses:
+  utter_greet:
+  - text: "Hey! How are you?"
+
+  utter_cheer_up:
+  - text: "Here is something to cheer you up:"
+    image: "https://i.imgur.com/nGF1K8f.jpg"
+
+  utter_did_that_help:
+  - text: "Did that help you?"
+
+  utter_happy:
+  - text: "Great, carry on!"
+
+  utter_goodbye:
+  - text: "Bye"
+
+  utter_iamabot:
+  - text: "I am a bot, powered by Rasa."
+
+  utter_ask_fitness_goal:  
+  - text: "What is your fitness goal? (weight loss, muscle gain, or cardio)"
+  
+  utter_ask_food_item:
+  - text: "Which food would you like nutrition info for?"
+
+  utter_ask_activity:
+  - text: "Which activity do you want to do outdoors?"
+
+actions:
+  - action_recommend_workout
+  - action_get_nutrition
+  - action_check_weather
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

@@ -1,0 +1,60 @@
+version: "3.1"
+
+stories:
+
+- story: user asks for workout with goal   
+  steps:
+  - intent: ask_workout
+    entities:
+    - fitness_goal
+  - action: action_recommend_workout
+
+- story: user asks for workout then provides goal
+  steps:
+  - intent: ask_workout
+  - action: utter_ask_fitness_goal
+  - intent: ask_workout
+    entities:
+    - fitness_goal
+  - action: action_recommend_workout
+
+- story: workout plan flow
+  steps:
+    - intent: ask_workout
+    - action: utter_ask_fitness_goal
+    - intent: inform_fitness_goal
+    - slot_was_set:
+        - fitness_goal
+    - action: action_recommend_workout
+
+- story: user asks for nutrition with food
+  steps:
+  - intent: ask_nutrition
+    entities:
+    - food_item
+  - action: action_get_nutrition
+
+- story: user asks for nutrition then provides food
+  steps:
+  - intent: ask_nutrition
+  - action: utter_ask_food_item
+  - intent: ask_nutrition
+    entities:
+    - food_item
+  - action: action_get_nutrition
+
+- story: user checks weather with activity
+  steps:
+  - intent: check_weather
+    entities:
+    - activity
+  - action: action_check_weather
+
+- story: user checks weather then provides activity
+  steps:
+  - intent: check_weather
+  - action: utter_ask_activity
+  - intent: check_weather
+    entities:
+    - activity
+  - action: action_check_weather

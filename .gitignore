@@ -1,0 +1,10 @@
+# Rasa
+.rasa/
+models/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
